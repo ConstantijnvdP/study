@@ -19,7 +19,7 @@ The syllabus uses an **intuition-then-rigor spiral**, especially at the heart of
 1. Build geometric intuition (`Baez & Muniain`) and anchor it in manifold and principal-bundle rigor (`Lee`, `Hamilton`), with a short symplectic taster upfront (`Hall`).
 2. Rebuild GR geometrically (`Tong GR`, `Hartman`, `Wald GR`), including curved-space spinors so the syllabus is not limited to scalar fields.
 3. Build the analytic backbone of quantum physics (`Hall` on unbounded operators, `Strichartz` on distributions), refresh and upgrade QFT (`Schwartz`, `Duncan`, `Tong SFT`, `Laine & Vuorinen`, `Burgess`).
-4. **The QFTCS spiral**: First experience particle creation, Unruh radiation, Hawking radiation, and Euclidean black hole entropy through hands-on calculations (`Mukhanov & Winitzki`, `Jacobson`, `Hartman`). Once you feel why Fock space fails, step into **Algebraic QFT** (`Fewster & Rejzner`), then return to QFTCS at full microlocal and algebraic rigor (`Wald 94`, `Hollands & Wald`, `Brouder-Dang-Helein`) for causal propagators, wavefront sets, Hadamard states, KMS thermodynamics, and stress-tensor renormalization.
+4. **The QFTCS spiral**: First experience particle creation, Unruh radiation, Hawking radiation, and Euclidean black hole entropy through hands-on calculations (`Mukhanov & Winitzki`, `Jacobson`, `Hartman`). Once you feel why Fock space fails, step into **Algebraic QFT** (`Fewster & Rejzner`), then return to QFTCS at full microlocal and algebraic rigor (`Wald 94`, `Hollands & Wald`, `Brouder-Dang-Hélein`) for causal propagators, wavefront sets, Hadamard states, KMS thermodynamics, and stress-tensor renormalization.
 5. Choose either or both parallel capstones after QFTCS: **EFT of Quantum Gravity** (`Donoghue`) and **2D CFT / Worldsheet String Bridge** (`Tong`, `Ginsparg`).
 
 ## Dependency Map
@@ -43,7 +43,6 @@ flowchart TD
     P5 --> P6
     P6 --> P7
     P6 --> P8
-    P3 --> P8
 ```
 
 Parts II and III can be taken in either order (or alternated) after Part I. Parts VII and VIII are independent after Part VI.
@@ -65,8 +64,8 @@ By completing the core checkpoints (`C1` to `C20`) and chosen capstone branches 
 
 - **Lead with intuition, then lock in rigor**: Read the intuition lead for each checkpoint first to build momentum; then read the rigor anchor for definitions, theorem hypotheses, and key derivations. Treat long analytic PDE existence proofs as black boxes unless curiosity pulls you in.
 - **End-of-session re-entry note**: Spend the last 5 minutes of every session writing 3 lines in your notes: where you stopped, the next derivation or question to tackle, and the exact section or page to open next time.
-- **Use diagnostics freely**: Parts I, II, and III begin with diagnostic checks. If a topic comes back cleanly on scratch paper, skim it; if it feels rusty, work through it in full.
-- **Single concise notebook**: Keep distilled notes in plain Markdown with `$...$` math (for example, `physics/notes/c01.md`) alongside scratch derivations on paper or tablet.
+- **Use diagnostics freely**: Parts II and III begin with diagnostic checks. If a topic comes back cleanly on scratch paper, skim it; if it feels rusty, work through it in full.
+- **Single concise notebook**: Keep distilled notes in plain Markdown with `$...$` math (for example, `notes/c01.md`) alongside scratch derivations on paper or tablet.
 - **Short Python labs as intuition checks**: Most checkpoints include a focused Python script (typically 20 to 40 lines using `numpy`, `scipy`, `sympy`, and `matplotlib`). Purely axiomatic or power-counting checkpoints stay pen-and-paper.
 
 ---
@@ -96,12 +95,12 @@ Each entry is tagged `[book]` or `[open access]`. Read selectively according to 
 
 ### QFT on Curved Spacetime and Algebraic QFT
 
-- **MW:** Viatcheslav V. Mukhanov and Sergei Winitzki, *Introduction to Quantum Effects in Gravity* (Cambridge University Press, 2007). `[book]`
+- **MW:** Viatcheslav Mukhanov and Sergei Winitzki, *Introduction to Quantum Effects in Gravity* (Cambridge University Press, 2007). `[book]`
 - **Jac:** Ted Jacobson, "Introduction to Quantum Fields in Curved Spacetime and the Hawking Effect" (2004). `[open access]` <https://arxiv.org/abs/gr-qc/0308048>
 - **FR:** Christopher J. Fewster and Kasia Rejzner, "Algebraic Quantum Field Theory: An Introduction" (2019). `[open access]` <https://arxiv.org/abs/1904.04051>
 - **W94:** Robert M. Wald, *Quantum Field Theory in Curved Spacetime and Black Hole Thermodynamics* (University of Chicago Press, 1994). `[book]`
 - **HW:** Stefan Hollands and Robert M. Wald, "Quantum fields in curved spacetime," *Physics Reports* 574 (2015), 1 to 35. `[open access]` <https://arxiv.org/abs/1401.2026>
-- **BDH:** Christian Brouder, Nguyen Viet Dang, and Frederic Helein, "A smooth introduction to the wavefront set," *J. Phys. A* 47 (2014), 443001. `[open access]` <https://arxiv.org/abs/1404.1778>
+- **BDH:** Christian Brouder, Nguyen Viet Dang, and Frédéric Hélein, "A smooth introduction to the wavefront set," *J. Phys. A* 47 (2014), 443001. `[open access]` <https://arxiv.org/abs/1404.1778>
 
 ### Capstone Branches (All Open Access)
 
@@ -118,22 +117,11 @@ Each entry is tagged `[book]` or `[open access]`. Read selectively according to 
 
 Build coordinate-free differential geometry by starting from Maxwell, Yang-Mills, and gravity intuition, then locking in exact manifold, form, and bundle definitions alongside a short symplectic taster.
 
-#### Diagnostic Check (Part I)
-
-Try these before starting `C1`:
-
-1. Define a tangent vector at a point $p \in M$ as a derivation without choosing coordinates, and relate it to the coordinate basis $\partial/\partial x^\mu$.
-2. Compute the Lie derivative $\mathcal{L}_X \omega$ of a 1-form $\omega$ using Cartan's magic formula and compare with the coordinate formula.
-3. Write Maxwell's equations in terms of the field strength 2-form $F$ and Hodge star $\star$, and explain where the metric enters.
-4. Explain the difference between a vector bundle, a principal $G$-bundle, and an associated vector bundle.
-
-If (1) and (2) feel effortless, skim `C1` and start at `C2`. If (3) is also solid, review only the symplectic taster in `C2` and focus on `C3`.
-
 #### C1: Smooth Manifolds, Vector Fields, Flows, and Lie Derivatives
 
 - **Prerequisites:** None.
 - **Intuition lead:** `BM` Part I, Ch. 1 to 3 (Maxwell's equations motivation, manifolds, vector fields).
-- **Rigor anchor:** `Lee` Ch. 1 to 3 (smooth manifolds, smooth maps, tangent vectors), Ch. 8 and 9 (vector fields, integral curves, flows, Lie derivatives; skip heavy analytic proofs); `W` Ch. 2 and App. C (abstract index notation); `HM` Ch. 4 (vector bundle basics).
+- **Rigor anchor:** `Lee` Ch. 1 to 3 (smooth manifolds, smooth maps, tangent vectors), Ch. 8 and 9 (vector fields, integral curves, flows, Lie derivatives; skip heavy analytic proofs); `W` Ch. 2 (manifolds and abstract index notation) and App. C (maps of manifolds, Lie derivatives, and Killing fields); `HM` Ch. 4 (vector bundle basics).
 - **Core structures and results:**
   - Smooth manifolds, atlases, smooth maps, diffeomorphisms, and submanifolds.
   - Tangent and cotangent bundles ($TM$, $T^*M$), general vector bundles, sections, tensor bundles, and Wald's abstract index notation.
@@ -157,7 +145,7 @@ If (1) and (2) feel effortless, skim `C1` and start at `C2`. If (3) is also soli
 - **Active work:**
   - Write Maxwell's equations as $dF = 0$ and $d\star F = \star J$, check gauge invariance $A \mapsto A + d\lambda$, and deduce charge conservation from $d^2 = 0$.
   - Show that $\theta = p_i dq^i$ on $T^*Q$ is coordinate-independent, compute $\Omega = -d\theta$, derive Hamilton's equations from $\iota_{X_H}\Omega = dH$, and prove Liouville's theorem ($\mathcal{L}_{X_H}\Omega = 0$) in two lines using Cartan's magic formula.
-  - **Python lab:** Evolve a small cloud of initial conditions for a nonlinear pendulum using a symplectic integrator (leapfrog / Stormer-Verlet) vs. explicit Euler, and plot phase-space area over time to visualize $\mathcal{L}_{X_H}\Omega = 0$.
+  - **Python lab:** Evolve a small cloud of initial conditions for a nonlinear pendulum using a symplectic integrator (leapfrog / Störmer-Verlet) vs. explicit Euler, and plot phase-space area over time to visualize $\mathcal{L}_{X_H}\Omega = 0$.
 - **Milestone checkpoint:** You can manipulate differential forms fluently, understand why $d$ and $\mathcal{L}_X$ need no metric, and have a clean geometric feel for symplectic phase space.
 
 #### C3: Principal Bundles, Connections, and Gauge Geometry
@@ -196,7 +184,7 @@ If (1) and (2) come back smoothly, compress `C4` and `C5` to the GHY boundary te
 #### C4: Lorentzian Geometry, Curvature, Einstein's Equation, and Boundary Terms
 
 - **Prerequisites:** `C1`, `C3`.
-- **Intuition lead:** `TG` Ch. 3 to 5 (curvature, Einstein's equation, variational GR).
+- **Intuition lead:** `TG` Ch. 3 to 5 (curvature, Einstein's equation and variational GR, linearized gravity).
 - **Rigor anchor:** `W` Ch. 3, Ch. 4, and App. E (Lagrangian formulation).
 - **Core structures and results:**
   - Lorentzian metrics, Levi-Civita connection (metric-compatible, torsion-free), parallel transport, and geodesics.
@@ -224,14 +212,14 @@ If (1) and (2) come back smoothly, compress `C4` and `C5` to the GHY boundary te
   - Construct Rindler coordinates in 1+1D Minkowski space, identify the boost Killing vector, and compute its surface gravity.
   - Construct the Kruskal-Szekeres extension of Schwarzschild, check regularity at $r = 2GM$, and derive $\beta = 8\pi GM$ by removing the Euclidean conical singularity.
   - Rewrite spatially flat FLRW in conformal time $\eta$ to verify conformal flatness.
-  - **Python lab:** Plot future light cones tilting across $r = 2M$ in Schwarzschild vs. Eddington-Finkelstein and Kruskal-Szekeres coordinates, and numerically integrate null and timelike geodesics (including the photon sphere at $r = 3M$ and an infalling trajectory crossing the horizon).
+  - **Python lab:** Plot future light cones tilting across $r = 2M$ (in $G = 1$ units) in Schwarzschild vs. Eddington-Finkelstein and Kruskal-Szekeres coordinates, and numerically integrate null and timelike geodesics (including the photon sphere at $r = 3M$ and an infalling trajectory crossing the horizon).
 - **Milestone checkpoint:** You can analyze the symmetries, causal structure, and near-horizon geometry of the Rindler, Schwarzschild, and FLRW testbeds used throughout QFTCS.
 
 #### C6: Global Causal Structure, Penrose Diagrams, and Singularity Theorems
 
 - **Prerequisites:** `C4`, `C5`.
 - **Intuition lead:** `Hart` sections on Penrose diagrams (contrasting eternal black holes vs. gravitational collapse).
-- **Rigor anchor:** `W` Ch. 8 (Causal Structure), Ch. 11 (Asymptotic Flatness), and Ch. 9 (light geometric pass on Singularities: Raychaudhuri equation, energy conditions, trapped surfaces, and Penrose's theorem; brief conceptual awareness of Einstein's equations as a constrained hyperbolic system, deferring full $3+1$ ADM formalism to Further Reading).
+- **Rigor anchor:** `W` Ch. 8 (Causal Structure), Ch. 11 (Asymptotic Flatness), App. D (Conformal Transformations), and Ch. 9 (light geometric pass on Singularities: Raychaudhuri equation, energy conditions, trapped surfaces, and Penrose's theorem; brief conceptual awareness of Einstein's equations as a constrained hyperbolic system, deferring full $3+1$ ADM formalism to Further Reading).
 - **Core structures and results:**
   - Time-orientability, causal futures/pasts $I^\pm(S)$ and $J^\pm(S)$, domains of dependence $D^\pm(S)$, Cauchy hypersurfaces, and global hyperbolicity ($M \cong \mathbb{R} \times \Sigma$, statement).
   - Conformal compactification, null infinity $\mathscr{I}^\pm$, Penrose diagrams (Minkowski, de Sitter, eternal Schwarzschild, and collapsing star), and conformal rescaling of $\Box_g - \xi R$.
@@ -251,11 +239,11 @@ If (1) and (2) come back smoothly, compress `C4` and `C5` to the GHY boundary te
 - **Rigor anchor:** `W` Ch. 12 (Black Holes); `W94` Ch. 6 (Classical Black Hole Thermodynamics).
 - **Core structures and results:**
   - Event horizons vs. Killing horizons, bifurcation surfaces, and surface gravity $\kappa$ defined by $\chi^a \nabla_a \chi^b = \kappa \chi^b$.
-  - Zeroth law (constancy of $\kappa$), Hawking's area theorem (second law), and the first law $\delta M = \frac{\kappa}{8\pi}\delta A + \Omega_H \delta J$.
+  - Zeroth law (constancy of $\kappa$), Hawking's area theorem (second law), and the first law $\delta M = \frac{\kappa}{8\pi G}\delta A + \Omega_H \delta J$.
   - Komar mass/angular momentum and the classical puzzle: black hole mechanics mirrors thermodynamics, yet classical black holes have temperature $T = 0$.
 - **Active work:**
   - Compute $\kappa = 1/(4GM)$ directly for Schwarzschild using $\xi = \partial_t$ in regular coordinates, and verify it matches the Euclidean periodicity $\beta = 2\pi/\kappa$ from `C5`.
-  - Verify $\delta M = \frac{\kappa}{8\pi}\delta A$ explicitly for Schwarzschild ($A = 16\pi G^2 M^2$).
+  - Verify $\delta M = \frac{\kappa}{8\pi G}\delta A$ explicitly for Schwarzschild ($A = 16\pi G^2 M^2$).
 - **Milestone checkpoint:** You can derive surface gravity, state the four laws of black hole mechanics and their assumptions, and state precisely what Hawking radiation resolves.
 
 #### C8: Tetrads, Spin Structures, and Spinors on Curved Spacetime
@@ -294,7 +282,7 @@ Treat anything rusty here as full-work material rather than skimming.
 #### C9: Unbounded Operators, Spectral Theory, and Distributions
 
 - **Prerequisites:** `C2`.
-- **Core reading:** `H` Ch. 6 to 7 (overview of spectral theorem), Ch. 9 (unbounded self-adjoint operators), and Ch. 11 (Stone's theorem and Stone-von Neumann theorem); `S` Ch. 1 to 4 (test functions, tempered distributions, distributional derivatives, Fourier transforms).
+- **Core reading:** `H` Ch. 6 to 7 (overview of spectral theorem), Ch. 9 (unbounded self-adjoint operators), Ch. 10 (spectral theorem for unbounded operators and Stone's theorem), and Ch. 14 (Stone-von Neumann theorem); `S` Ch. 1 to 4 (test functions, tempered distributions, distributional derivatives, Fourier transforms).
 - **Core structures and results:**
   - Dense domains, adjoints, symmetric vs. self-adjoint operators, deficiency indices (conceptual), and the spectral theorem.
   - Stone's theorem (unitary evolution from self-adjoint generators) and the Stone-von Neumann theorem (uniqueness of CCR representations for finitely many degrees of freedom, and why QFT breaks its hypotheses).
@@ -340,8 +328,8 @@ Treat anything rusty here as full-work material rather than skimming.
 #### C12: Path Integrals, Wilsonian RG, Thermal QFT, and Effective Field Theory
 
 - **Prerequisites:** `C11`.
-- **Intuition lead:** `TSFT` Ch. 1 (From Spins to Fields), Ch. 2 (Landau-Ginzburg theory, path integrals as Boltzmann weights $e^{-S_E}$, analogy with QFT), and Ch. 3 (Wilsonian RG, scaling dimensions, fixed points, universality).
-- **Thermal QFT bridge:** `LV` Ch. 2 (path integral at finite temperature, periodic Euclidean time $\tau \sim \tau + \beta$, bosonic vs. fermionic Matsubara boundary conditions, KMS periodicity).
+- **Intuition lead:** `TSFT` Ch. 1 (From Spins to Fields: Ising model, Landau-Ginzburg theory, path integrals as Boltzmann weights $e^{-S_E}$, analogy with QFT) and Ch. 2 (The Renormalisation Group: Wilsonian RG, scaling dimensions, fixed points, universality).
+- **Thermal QFT bridge:** `LV` Ch. 1 to 2 (quantum mechanical and free scalar thermal path integrals, periodic Euclidean time $\tau \sim \tau + \beta$, KMS periodicity) and Ch. 4 (Sec. 4.1 to 4.2, fermionic antiperiodic Matsubara boundary conditions).
 - **EFT rigor anchor:** `Du` Sec. 10.3 (path integrals), Ch. 16 (Scale Sensitivity and EFT), and Ch. 18 (RG); `B` (`arXiv:hep-th/0701053`, Introduction to Effective Field Theory).
 - **Core structures and results:**
   - Generating functionals $Z[J]$, connected cumulant generator $W[J] = \log Z[J]$, and 1PI effective action $\Gamma[\phi]$ via Legendre transform (direct parallel to cumulants and rate functions in statistics).
@@ -349,7 +337,7 @@ Treat anything rusty here as full-work material rather than skimming.
   - Wilsonian RG: integrating out high-momentum modes, relevant/marginal/irrelevant operators, fixed points, decoupling of heavy physics, and predictive power of non-renormalizable EFTs at $E \ll \Lambda$.
 - **Active work:**
   - Derive $Z_0[J]$ for a free scalar and extract 2- and 4-point correlators by functional differentiation; verify the Legendre transform connecting $W[J]$ and $\Gamma[\phi]$.
-  - Express $Z(\beta) = \operatorname{Tr}(e^{-\beta H})$ for a 1D harmonic oscillator as a Euclidean path integral on a circle of length $\beta$ and verify the KMS periodicity of $G(\tau)$.
+  - Express $Z(\beta) = \textup{Tr}(e^{-\beta H})$ for a 1D harmonic oscillator as a Euclidean path integral on a circle of length $\beta$ and verify the KMS periodicity of $G(\tau)$.
   - Integrate out a heavy scalar field of mass $M$ coupled to a light field at $E \ll M$ to generate a tower of $1/M^2$-suppressed non-renormalizable operators.
   - **Python lab (pick one or both):**
     - *(Monte Carlo / Thermal QFT)* Sample the discretized Euclidean path integral of a 1D quantum oscillator (harmonic and anharmonic) on a periodic ring of length $\beta$ using Metropolis or HMC; measure $G(\tau)$ and extract the energy gap $\Delta E$.
@@ -361,7 +349,7 @@ Treat anything rusty here as full-work material rather than skimming.
 - **Prerequisites:** `C3`, `C11`, `C12`.
 - **Core reading:** `HM` Ch. 7 (Classical Lagrangians of Gauge Theories); `Du` Ch. 15 (Local Symmetries: Faddeev-Popov gauge fixing, BRST symmetry, and Sec. 15.5 on Anomalies).
 - **Core structures and results:**
-  - Yang-Mills action $-\frac{1}{4}\int \mathrm{tr}(F \wedge \star F)$ from bundle curvature (`C3`).
+  - Yang-Mills action $-\frac{1}{2}\int \langle F \wedge \star F \rangle$ (with an Ad-invariant inner product on the Lie algebra, matching $-\frac{1}{4}\int F^a_{\mu\nu} F^{a\,\mu\nu}\,d\mathrm{vol}_g$) from bundle curvature (`C3`).
   - Gauge redundancy in the path integral, Faddeev-Popov determinant and ghost fields, and Ward / Slavnov-Taylor identities.
   - Conceptual BRST symmetry ($s^2 = 0$, physical states as cohomology classes of the BRST charge $Q_B$).
   - Quantum anomalies: gauge anomalies (inconsistency) vs. global/chiral anomalies vs. the **conformal (Weyl) trace anomaly** $\langle T^\mu{}_\mu \rangle \neq 0$ (central to `C20`, `C23`, and `C24`).
@@ -379,7 +367,7 @@ First half of the QFTCS spiral: pause and apply GR + QFT through concrete, hands
 
 #### C14: Mode Expansions, Bogoliubov Transformations, and Particle Creation
 
-- **Prerequisites:** `C5`, `C10`, `C12`.
+- **Prerequisites:** `C5`, `C6`, `C10`.
 - **Core reading:** `MW` Ch. 3 (Driven Harmonic Oscillator) and Ch. 6 (Quantum Fields in an Expanding Universe); `Jac` introductory sections on particle production in time-dependent metrics.
 - **Core structures and results:**
   - Quantizing a time-dependent oscillator and a scalar field in a spatially flat FLRW universe (`C5`) with asymptotically static past and future.
@@ -416,7 +404,7 @@ Middle of the spiral: separate the algebra of local observables from the choice 
 - **Prerequisites:** `C9`, `C11`, `C15`.
 - **Core reading:** `FR` Sec. 2 (Algebraic Quantum Mechanics) and Sec. 3 (van Hove revisit); `W94` Sec. 4.5 (The Algebraic Approach).
 - **Core structures and results:**
-  - Unital $*$-algebras and $C^*$-algebras, algebraic states (positive, normalized linear expectation functionals $\omega: \mathcal{A} \to \mathbb{C}$, analogous to probability expectation operators), pure vs. mixed states.
+  - Unital $\ast$-algebras and $C^\ast$-algebras, algebraic states (positive, normalized linear expectation functionals $\omega: \mathcal{A} \to \mathbb{C}$, analogous to probability expectation operators), pure vs. mixed states.
   - The Gelfand-Naimark-Segal (GNS) theorem: every state $\omega$ generates a Hilbert space $\mathcal{H}_\omega$, representation $\pi_\omega$, and cyclic vector $\Omega_\omega$ with $\omega(A) = \langle \Omega_\omega, \pi_\omega(A)\Omega_\omega \rangle$.
   - Unitarily inequivalent representations and Fell's theorem (physical equivalence on finitely many observables to finite accuracy).
 - **Active work:**
@@ -450,7 +438,7 @@ Top of the spiral: rebuild QFTCS without ever choosing a preferred vacuum, maste
 - **Prerequisites:** `C6`, `C8` (for spinors), `C10`, `C17`.
 - **Core reading:** `W94` Sec. 4.1 and Sec. 4.2; `HW` (sections on global hyperbolicity, advanced/retarded Green operators, covariant phase space, and local covariance).
 - **Core structures and results:**
-  - Normally hyperbolic operators $P = \Box_g + m^2 + \xi R$ on globally hyperbolic spacetimes $(M, g)$ (plus how the construction extends to Dirac spinors using `C8`).
+  - Normally hyperbolic operators $P = \Box_g - m^2 - \xi R$ on globally hyperbolic spacetimes $(M, g)$ (plus how the construction extends to Dirac spinors using `C8`).
   - Global advanced and retarded Green operators $E^\pm: C_0^\infty(M) \to C^\infty(M)$ with causal support $\mathrm{supp}(E^\pm f) \subset J^\pm(\mathrm{supp}\, f)$.
   - Causal propagator $E = E^- - E^+$, covariant symplectic space $(\mathcal{S}, \Omega) \cong (C_0^\infty(M)/\ker E, E)$, and the abstract locally covariant CCR/Weyl algebra $\mathcal{A}(M, g)$.
 - **Active work:**
@@ -464,12 +452,12 @@ Top of the spiral: rebuild QFTCS without ever choosing a preferred vacuum, maste
 - **Prerequisites:** `C9`, `C15`, `C18`.
 - **Core reading:** `BDH` (`arXiv:1404.1778`, smooth ~30-page primer on wavefront sets); `HW` (sections on Hadamard states and the microlocal spectrum condition); `W94` Sec. 4.3 to 4.5, Ch. 5 (Unruh as a KMS state), and Ch. 7 (Hawking revisited structurally).
 - **Core structures and results:**
-  - **Wavefront sets** $\mathrm{WF}(u) \subset T^*M \setminus \{0\}$ encoding both location and cotangent direction of distributional singularities, plus Hormander's criterion for multiplying distributions.
+  - **Wavefront sets** $\mathrm{WF}(u) \subset T^*M \setminus \{0\}$ encoding both location and cotangent direction of distributional singularities, plus Hörmander's criterion for multiplying distributions.
   - **Hadamard states and Radzikowski's theorem**: equivalence between short-distance Hadamard behavior (matching the Minkowski vacuum UV singularity) and the microlocal spectrum condition (singularities propagate strictly along positive-frequency null geodesics).
   - **KMS characterization of thermal equilibrium** (connecting `C12`'s Euclidean periodicity to algebraic QFT and the Bisognano-Wichmann theorem): revisiting `C15`'s Unruh and Hawking effects structurally.
   - The three canonical Schwarzschild states: **Boulware**, **Unruh**, and **Hartle-Hawking**, and where each is Hadamard (past horizon, future horizon, spatial infinity).
 - **Active work:**
-  - Compute $\mathrm{WF}(\delta)$ and $\mathrm{WF}(\theta)$ on $\mathbb{R}$, and test Hormander's criterion on $\theta(x)\delta(x)$ vs. distributions whose singular covector directions cannot sum to zero.
+  - Compute $\mathrm{WF}(\delta)$ and $\mathrm{WF}(\theta)$ on $\mathbb{R}$, and test Hörmander's criterion on $\theta(x)\delta(x)$ vs. distributions whose singular covector directions cannot sum to zero.
   - Compare the Boulware, Unruh, and Hartle-Hawking states on eternal vs. collapsing Schwarzschild spacetimes in terms of horizon regularity (Hadamard property) and asymptotic energy flux.
   - Explain how the algebraic KMS condition unifies Euclidean thermal periodicity (`C12`) with the Rindler/Unruh state (`C15`) without needing a global Hamiltonian trace.
   - **Python lab:** Take a 2D light-cone edge $u(t, x) = \theta(t - |x|)$, multiply by a smooth Gaussian bump $\chi$ localized at a point $p$ on the edge, take the 2D FFT, and plot $|\widehat{\chi u}(k_t, k_x)|$ on a log scale to watch slow decay concentrate strictly along the normal covector direction in $\mathrm{WF}(u)$.
@@ -481,7 +469,7 @@ Top of the spiral: rebuild QFTCS without ever choosing a preferred vacuum, maste
 - **Concrete calculation lead:** `MW` Ch. 10 (Casimir effect) and Ch. 14 (2D Polyakov effective action, energy-momentum tensor, and conformal/trace anomaly).
 - **4D axiomatic rigor anchor:** `W94` Sec. 4.6 (Stress-Energy Tensor) and Sec. 4.7 (Other Linear Fields, including spinors); `HW` (Wick polynomials, Hadamard point-splitting, Wald axioms, trace anomaly).
 - **Core structures and results:**
-  - Concrete 1+1D renormalization: Casimir energy density $\langle T_{00} \rangle = -\pi/(6L^2)$ on a circle of circumference $L$, and the **Christensen-Fulling derivation** recovering 1+1D Hawking energy flux purely from $\nabla^\mu \langle T_{\mu\nu} \rangle = 0$ plus the 2D trace anomaly $\langle T^\mu{}_\mu \rangle = R/(24\pi)$ and future-horizon regularity.
+  - Concrete 1+1D renormalization: Casimir energy density $\langle T_{00} \rangle = -\pi/(6L^2)$ on a circle of circumference $L$ (periodic boundary conditions, vs. $-\pi/(24L^2)$ for Dirichlet plates in `MW` Ch. 10), and the **Christensen-Fulling derivation** recovering 1+1D Hawking energy flux purely from $\nabla^\mu \langle T_{\mu\nu} \rangle = 0$ plus the 2D trace anomaly $\langle T^\mu{}_\mu \rangle = R/(24\pi)$ and future-horizon regularity.
   - **4D Hadamard point-splitting**: subtracting the state-independent local Hadamard parametrix $H(x, y)$ from $\omega_2(x, y)$ before taking $y \to x$.
   - **Wald's uniqueness axioms** and the exact finite local renormalization ambiguity (conserved curvature tensors from varying $\int (\alpha R^2 + \beta R_{\mu\nu}R^{\mu\nu})\sqrt{-g}\, d^4x$).
   - The semiclassical Einstein equation $G_{\mu\nu} = 8\pi G \langle T_{\mu\nu} \rangle$, evaporation backreaction, and why semiclassical gravity breaks down for macroscopic superpositions or Planck-scale curvature.
@@ -593,16 +581,16 @@ Explore these tangents whenever curiosity pulls you there; each track lists the 
 
 - **Unlocked after:** `C6`, `C15`, and `C23`.
 - **References:**
-  - Jared Kaplan, "Lectures on AdS/CFT from the Bottom Up" (Johns Hopkins). `[open access]` <http://www.pha.jhu.edu/~jaredk/AdSCFTCourseNotesPublic.pdf>
-  - Joao Penedones, "TASI Lectures on AdS/CFT" (2016). `[open access]` <https://arxiv.org/abs/1608.04948>
+  - Jared Kaplan, "Lectures on AdS/CFT from the Bottom Up" (Johns Hopkins). `[open access]` <https://people.stat.ucla.edu/ywu/AdSCFT.pdf> ([archived JHU original](https://web.archive.org/web/20230812173943/https://sites.krieger.jhu.edu/jared-kaplan/files/2016/05/AdSCFTCourseNotesCurrentPublic.pdf))
+  - João Penedones, "TASI Lectures on AdS/CFT" (2016). `[open access]` <https://arxiv.org/abs/1608.04948>
 
 ### Track C: Deeper CFT and Full String Theory
 
 - **Unlocked after:** `C23` and `C24`.
 - **References:**
-  - David Tong, "Lectures on String Theory" (full Ch. 1 to 8: spectrum, D-branes, T-duality). `[open access]` <https://arxiv.org/abs/0908.0333>
+  - `TSt` (full Ch. 1 to 8: spectrum, D-branes, T-duality).
   - David Simmons-Duffin, "TASI Lectures on the Conformal Bootstrap" (2016). `[open access]` <https://arxiv.org/abs/1602.07982> (modern $d \ge 3$ CFT).
-  - Philippe Di Francesco, Pierre Mathieu, and David Senechal, *Conformal Field Theory* (Springer, 1997). `[book]` (encyclopedic reference for minimal models, modular invariance, WZW models).
+  - Philippe Di Francesco, Pierre Mathieu, and David Sénéchal, *Conformal Field Theory* (Springer, 1997). `[book]` (encyclopedic reference for minimal models, modular invariance, WZW models).
   - Joseph Polchinski, *String Theory*, Vols. 1 and 2 (Cambridge University Press, 1998). `[book]`
 
 ### Track D: Cosmological QFT and Inflation
@@ -618,7 +606,7 @@ Explore these tangents whenever curiosity pulls you there; each track lists the 
 - **References:**
   - `HW` (`arXiv:1401.2026`), interacting QFTCS sections (Epstein-Glaser causal perturbation theory and local OPEs).
   - Kasia Rejzner, *Perturbative Algebraic Quantum Field Theory: An Introduction for Mathematicians* (Springer, 2016). `[book]`
-  - Christian Gerard, *Microlocal Analysis of Quantum Fields on Curved Spacetimes* (EMS, 2019). `[open access preprint]` <https://arxiv.org/abs/1901.10175>
+  - Christian Gérard, *Microlocal Analysis of Quantum Fields on Curved Spacetimes* (EMS, 2019). `[open access preprint]` <https://arxiv.org/abs/1901.10175>
 
 ### Track F: Deeper Pure Mathematics and Black Hole Mechanics
 
@@ -627,10 +615,10 @@ Explore these tangents whenever curiosity pulls you there; each track lists the 
   - Shorter rigorous manifold alternative to Lee: Loring W. Tu, *An Introduction to Manifolds*, 2nd edition (Springer, 2011). `[book]`
   - Topology, characteristic classes, and index theorems: Mikio Nakahara, *Geometry, Topology and Physics*, 2nd edition (CRC Press, 2003). `[book]`
   - Advanced black hole mechanics, null hypersurfaces, and Hamiltonian GR: Eric Poisson, *A Relativist's Toolkit* (Cambridge University Press, 2004). `[book]`
-  - Hyperbolic PDE existence proofs and Hadamard parametrix: Christian Bar, Nicolas Ginoux, and Frank Pfaffle, *Wave Equations on Lorentzian Manifolds and Quantization* (EMS, 2007). `[open access]` <https://arxiv.org/abs/0806.1036>
+  - Hyperbolic PDE existence proofs and Hadamard parametrix: Christian Bär, Nicolas Ginoux, and Frank Pfäffle, *Wave Equations on Lorentzian Manifolds and Quantization* (EMS, 2007). `[open access]` <https://arxiv.org/abs/0806.1036>
   - Exhaustive Lorentzian geometry: Barrett O'Neill, *Semi-Riemannian Geometry with Applications to Relativity* (Academic Press, 1983). `[book]`
   - Mathematician's survey of QFT: Gerald B. Folland, *Quantum Field Theory: A Tourist Guide for Mathematicians* (AMS, 2008). `[book]`
-  - Symplectic geometry: Ana Cannas da Silva, *Lectures on Symplectic Geometry* (Springer, LNM 1764). `[book]`
+  - Symplectic geometry: Ana Cannas da Silva, *Lectures on Symplectic Geometry* (Springer, LNM 1764, 2001). `[book]`
   - Operator algebras and advanced AQFT: Rudolf Haag, *Local Quantum Physics*, 2nd edition (Springer, 1996). `[book]`
   - Heat-kernel / Schwinger-DeWitt effective action in curved space: Leonard Parker and David Toms, *Quantum Field Theory in Curved Spacetime* (Cambridge University Press, 2009). `[book]`
 
@@ -644,7 +632,7 @@ Explore these tangents whenever curiosity pulls you there; each track lists the 
 
 ### Classics Intentionally Left Off the Core List
 
-- **Peskin & Schroeder (*An Introduction to QFT*)**: Famous reference, but dated pedagogy on gauge redundancy, Wilsonian EFT, and mathematical foundations; `Schwartz` + `Duncan` + `Tong SFT` are far clearer.
-- **Misner, Thorne, & Wheeler (*Gravitation*)**: Encyclopedic classic, too bulky for a focused spine; `Tong GR` + `Hartman` + `Wald GR` give both warmth and full geometric rigor.
-- **Birrell & Davies (*Quantum Fields in Curved Space*)**: Historical classic, but dated notation and mode-heavy without the modern clarity of `Mukhanov & Winitzki` + `Jacobson` + `Wald 94` + `Hollands & Wald`.
-- **Di Francesco, Mathieu, & Senechal ("The Yellow Book")** and **Polchinski (*String Theory*)**: Great references kept in Track C, far too massive for a core intuition-first spine.
+- **Peskin & Schroeder (*An Introduction to QFT*)**: A standard reference, but its treatment of gauge redundancy, Wilsonian EFT, and mathematical foundations reflects an older pedagogical style; `Schwartz` + `Duncan` + `Tong SFT` are clearer for this syllabus's goals.
+- **Misner, Thorne, & Wheeler (*Gravitation*)**: An encyclopedic classic, but too expansive for a focused self-study spine; `Tong GR` + `Hartman` + `Wald GR` give both physical intuition and full geometric rigor.
+- **Birrell & Davies (*Quantum Fields in Curved Space*)**: The foundational classic of the field, but mode-heavy and written before the algebraic/microlocal synthesis became standard; `Mukhanov & Winitzki` + `Jacobson` + `Wald 94` + `Hollands & Wald` are more direct.
+- **Di Francesco, Mathieu, & Sénéchal ("The Yellow Book")** and **Polchinski (*String Theory*)**: Major references kept in Track C, but too large for a core intuition-first spine.
