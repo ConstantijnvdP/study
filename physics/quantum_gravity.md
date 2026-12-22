@@ -66,7 +66,7 @@ By completing the core checkpoints (`C1` to `C20`) and chosen capstone branches 
 - **Lead with intuition, then lock in rigor**: Read the intuition lead for each checkpoint first to build momentum; then read the rigor anchor for definitions, theorem hypotheses, and key derivations. Treat long analytic PDE existence proofs as black boxes unless curiosity pulls you in.
 - **End-of-session re-entry note**: Spend the last 5 minutes of every session writing 3 lines in your notes: where you stopped, the next derivation or question to tackle, and the exact section or page to open next time.
 - **Use diagnostics freely**: Parts I, II, and III begin with diagnostic checks. If a topic comes back cleanly on scratch paper, skim it; if it feels rusty, work through it in full.
-- **Single concise notebook**: Keep distilled notes in plain Markdown with `$...$` math (for example, `notes/c01.md`) alongside scratch derivations on paper or tablet.
+- **Single concise notebook**: Keep distilled notes in plain Markdown with `$...$` math (for example, `physics/notes/c01.md`) alongside scratch derivations on paper or tablet.
 - **Short Python labs as intuition checks**: Most checkpoints include a focused Python script (typically 20 to 40 lines using `numpy`, `scipy`, `sympy`, and `matplotlib`). Purely axiomatic or power-counting checkpoints stay pen-and-paper.
 
 ---
@@ -447,7 +447,7 @@ Top of the spiral: rebuild QFTCS without ever choosing a preferred vacuum, maste
 
 #### C18: Causal Propagators and Locally Covariant Algebraic Quantization
 
-- **Prerequisites:** `C6`, `C10`, `C17`.
+- **Prerequisites:** `C6`, `C8` (for spinors), `C10`, `C17`.
 - **Core reading:** `W94` Sec. 4.1 and Sec. 4.2; `HW` (sections on global hyperbolicity, advanced/retarded Green operators, covariant phase space, and local covariance).
 - **Core structures and results:**
   - Normally hyperbolic operators $P = \Box_g + m^2 + \xi R$ on globally hyperbolic spacetimes $(M, g)$ (plus how the construction extends to Dirac spinors using `C8`).
@@ -545,14 +545,14 @@ Unify statistical criticality (`C12`), Faddeev-Popov ghosts (`C13`), and the 2D 
 - **Active work:**
   - Use global conformal symmetry $SL(2,\mathbb{C})$ to fix the functional form of 2-point and 3-point correlation functions of primary operators.
   - For the 2D free boson, compute $\langle X(z) X(w) \rangle$, apply Wick's theorem to derive the $T(z)T(w)$ OPE, and read off $c = 1$.
-  - Transform $T(z)$ from the complex plane to the cylinder using the Schwarzian derivative $T_{\text{cyl}}(w) = (\partial w/\partial z)^{-2} T(z) - \frac{c}{12}\{z, w\}$, and recover the exact Casimir energy $E_0 = -\frac{\pi c}{6L}$ from `C20`.
+  - Transform $T(z)$ from the complex plane to the cylinder using the Schwarzian derivative $T_{\text{cyl}}(w) = \left(\frac{dz}{dw}\right)^2 T(z) + \frac{c}{12}\{z, w\}$, and recover the exact Casimir energy $E_0 = -\frac{\pi c}{6L}$ from `C20`.
   - **Python lab:** Simulate the 2D Ising model at criticality ($T_c = 2/\ln(1 + \sqrt{2})$) using the Wolff cluster Monte Carlo algorithm in Python/NumPy; measure $\langle \sigma(0)\sigma(r) \rangle \sim r^{-2\Delta_\sigma}$ on a log-log plot and check against the $c = 1/2$ Ising CFT prediction $\Delta_\sigma = 1/8$.
 - **Milestone checkpoint:** You understand radial quantization, OPEs, and the Virasoro algebra, and see the central charge $c$ as the exact bridge connecting 2D curved-space anomalies, Casimir energy, and statistical criticality.
 
 #### C24: Worldsheet String Theory Bridge (Ghosts, $D = 26$, and Emergent Einstein Equations)
 
 - **Prerequisites:** `C4`, `C13`, `C23`.
-- **Core reading:** `TSt` Ch. 1 (Polyakov action), Ch. 5 (selected: Fadeev-Popov ghosts and Weyl anomaly cancellation), and Ch. 7 (selected: low-energy effective action and worldsheet beta functions).
+- **Core reading:** `TSt` Ch. 1 (Polyakov action), Ch. 5 (selected: Faddeev-Popov ghosts and Weyl anomaly cancellation), and Ch. 7 (selected: low-energy effective action and worldsheet beta functions).
 - **Core structures and results:**
   - A relativistic string as a 2D QFT (CFT) living on a curved 2D worldsheet, coupled to 2D gravity via the Polyakov action.
   - Gauge-fixing worldsheet diffeomorphisms and Weyl symmetry with `bc` Faddeev-Popov ghosts ($c_{\text{ghosts}} = -26$), showing why canceling the total Weyl anomaly ($c_{\text{matter}} + c_{\text{ghosts}} = 0$) fixes the critical dimension $D = 26$ for the bosonic string.
