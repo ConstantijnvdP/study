@@ -18,7 +18,7 @@ The syllabus uses an **intuition-then-rigor spiral**, especially at the heart of
 
 1. Build geometric intuition (`Baez & Muniain`) and anchor it in manifold and principal-bundle rigor (`Lee`, `Hamilton`), with a short symplectic taster upfront (`Hall`).
 2. Rebuild GR geometrically (`Tong GR`, `Hartman`, `Wald GR`), including curved-space spinors so the syllabus is not limited to scalar fields.
-3. Build the analytic backbone of quantum physics (`Hall` on unbounded operators, `Strichartz` on distributions), refresh and upgrade QFT (`Schwartz`, `Duncan`, `Tong SFT`, `Laine & Vuorinen`, `Burgess`).
+3. Build the analytic backbone of quantum physics (`Hall` on unbounded operators, `Strichartz` on distributions), then refresh and upgrade core QFT through scalar, Yukawa, and Abelian QED (`Schwartz`, `Duncan`, `Tong SFT`, `Laine & Vuorinen`, `Burgess`), keeping non-Abelian Yang-Mills and BRST (`N1`) cleanly decoupled from the QFTCS spine.
 4. **The QFTCS spiral**: First experience particle creation, Unruh radiation, Hawking radiation, and Euclidean black hole entropy through hands-on calculations (`Mukhanov & Winitzki`, `Jacobson`, `Hartman`). Once you feel why Fock space fails, step into **Algebraic QFT** (`Fewster & Rejzner`), then return to QFTCS at full microlocal and algebraic rigor (`Wald 94`, `Hollands & Wald`, `Brouder-Dang-Hélein`) for causal propagators, wavefront sets, Hadamard states, KMS thermodynamics, and stress-tensor renormalization.
 5. Choose either or both parallel capstones after QFTCS: **EFT of Quantum Gravity** (`Donoghue`) and **2D CFT / Worldsheet String Bridge** (`Tong`, `Ginsparg`).
 
@@ -28,10 +28,11 @@ The syllabus uses an **intuition-then-rigor spiral**, especially at the heart of
 flowchart TD
     P1["Part I: Geometry, Forms, Symplectic Taster, Bundles (C1-C3)"]
     P2["Part II: Global GR, Black Holes, and Spinors (C4-C8)"]
-    P3["Part III: Operators, Distributions, and QFT Upgrade (C9-C13)"]
+    P3["Part III: Operators, Distributions, and Core QFT - Scalar, Yukawa, QED (C9-C13)"]
     P4["Part IV: QFTCS I - Bogoliubov, Unruh, Hawking (C14-C15)"]
     P5["Part V: Algebraic QFT - GNS, Haag-Kastler, Reeh-Schlieder (C16-C17)"]
     P6["Part VI: QFTCS II - Microlocal, KMS, Stress Tensor (C18-C20)"]
+    MNA["Standalone Module: Non-Abelian Yang-Mills and BRST (N1)"]
     P7["Part VII (Branch A): EFT of Quantum Gravity (C21-C22)"]
     P8["Part VIII (Branch B): 2D CFT and String Bridge (C23-C24)"]
 
@@ -41,19 +42,22 @@ flowchart TD
     P3 --> P4
     P4 --> P5
     P5 --> P6
+    P3 --> MNA
     P6 --> P7
     P6 --> P8
+    MNA --> P7
+    MNA --> P8
 ```
 
-Parts II and III can be taken in either order (or alternated) after Part I. Parts VII and VIII are independent after Part VI.
+Parts II and III can be taken in either order (or alternated) after Part I. The standalone Non-Abelian Yang-Mills and BRST module (`N1`) is decoupled from the QFTCS core: take it right after Part III if you want the Lie-group and bundle payoff early, or defer it until before Part VII or Part VIII. Parts VII and VIII are independent after Part VI and `N1`.
 
 ### Learning Objectives
 
-By completing the core checkpoints (`C1` to `C20`) and chosen capstone branches (`C21` to `C24`), you should be able to:
+By completing the core checkpoints (`C1` to `C20`), the standalone non-Abelian gauge module (`N1`), and chosen capstone branches (`C21` to `C24`), you should be able to:
 
 1. Work comfortably with smooth manifolds, differential forms, principal bundles, connections, curvature, and symplectic manifolds.
 2. Formulate GR geometrically, including global hyperbolicity, Penrose diagrams, singularity theorems, classical black hole mechanics, and curved-space spinors via tetrads and spin structures.
-3. Frame QFT using unbounded self-adjoint operators, distributions, covariant phase space, Haag's theorem, Wilsonian RG and EFT, Euclidean thermal QFT, Faddeev-Popov/BRST gauge quantization, and quantum anomalies.
+3. Frame core QFT (scalar, Yukawa, and QED) using unbounded self-adjoint operators, distributions, covariant phase space, Haag's theorem, Wilsonian RG and EFT, Euclidean thermal QFT, Ward identities, and quantum anomalies, and extend gauge quantization to non-Abelian Yang-Mills, Faddeev-Popov ghosts, and BRST (`N1`).
 4. Derive particle creation, the Unruh effect, Hawking radiation, and Bekenstein-Hawking entropy concretely via both Bogoliubov modes and Euclidean periodicity.
 5. Explain algebraic QFT (observable algebras, states, GNS construction, Weyl algebras, Haag-Kastler axioms, and Reeh-Schlieder vacuum entanglement).
 6. Follow the rigorous construction of QFT on a globally hyperbolic spacetime: causal propagators, wavefront sets, Radzikowski's microlocal Hadamard condition, KMS thermal states, Hadamard point-splitting for $\langle T_{\mu\nu} \rangle$, the trace anomaly, and semiclassical gravity.
@@ -87,7 +91,7 @@ Each entry is tagged `[book]` or `[open access]`. Read selectively according to 
 
 - **H:** Brian C. Hall, *Quantum Theory for Mathematicians* (Springer, GTM 267, 2013). `[book]`
 - **S:** Robert S. Strichartz, *A Guide to Distribution Theory and Fourier Transforms* (World Scientific, 2003). `[book]`
-- **Schw:** Matthew D. Schwartz, *Quantum Field Theory and the Standard Model* (Cambridge University Press, 2014). `[book]` *(Used briefly for Ch. 8 and Ch. 10 as an intuitive intro; easy to borrow if you want a leaner shelf.)*
+- **Schw:** Matthew D. Schwartz, *Quantum Field Theory and the Standard Model* (Cambridge University Press, 2014). `[book]` *(Used selectively for Ch. 7 to 8, Ch. 10, and optional QED intuition in Ch. 14 and Ch. 16; easy to borrow if you want a leaner shelf.)*
 - **Du:** Anthony Duncan, *The Conceptual Framework of Quantum Field Theory* (Oxford University Press, 2012). `[book]`
 - **TSFT:** David Tong, "Lectures on Statistical Field Theory" (Cambridge Part III). `[open access]` <https://www.damtp.cam.ac.uk/user/tong/sft.html>
 - **LV:** Mikko Laine and Aleksi Vuorinen, "Basics of Thermal Field Theory" (2016/2022). `[open access]` <https://arxiv.org/abs/1701.01554>
@@ -111,7 +115,7 @@ Each entry is tagged `[book]` or `[open access]`. Read selectively according to 
 
 ---
 
-## Self-Paced Checkpoints (`C1` to `C24`)
+## Self-Paced Checkpoints (`C1` to `C24`, plus `N1`)
 
 ### Part I: Geometric Foundations (`C1` to `C3`)
 
@@ -264,9 +268,9 @@ If (1) and (2) come back smoothly, compress `C4` and `C5` to the GHY boundary te
 
 ---
 
-### Part III: Analytic Foundations and Mathematical QFT (`C9` to `C13`)
+### Part III: Analytic Foundations and Core QFT: Scalar, Yukawa, and QED (`C9` to `C13`)
 
-Address the parts of QFT that often feel arbitrary in first graduate courses: unbounded operators and domains, smeared distributions, inequivalent vacua, Wilsonian RG and thermal path integrals, and gauge/anomaly structure.
+Address the parts of QFT that often feel arbitrary in first graduate courses (unbounded operators, smeared distributions, inequivalent vacua, Wilsonian RG, thermal path integrals, QED gauge fixing, and anomalies) while keeping the refresher on scalar, Yukawa, and Abelian QED interactions. Non-Abelian Yang-Mills and BRST are intentionally separated into standalone module `N1` so non-Abelian gotchas do not tangle with core QFT or block QFTCS.
 
 #### Diagnostic Check (Part III)
 
@@ -275,7 +279,7 @@ Try these before starting `C9`:
 1. Explain the difference between a symmetric operator and a self-adjoint operator on a Hilbert space, and why Stone's theorem requires self-adjointness.
 2. Quantize a free real scalar field on Minkowski space and compute the unequal-time commutator $[\phi(x), \phi(y)]$.
 3. Perform a one-loop counterterm calculation in $\phi^4$ theory and explain Wilsonian decoupling of irrelevant operators.
-4. Explain why compactifying Euclidean time with period $\beta$ produces a thermal partition function, and why Faddeev-Popov ghosts appear in non-Abelian gauge fixing.
+4. Explain why compactifying Euclidean time with period $\beta$ produces a thermal partition function, and how the Ward identity constrains QED amplitudes.
 
 Treat anything rusty here as full-work material rather than skimming.
 
@@ -311,19 +315,20 @@ Treat anything rusty here as full-work material rather than skimming.
   - **Python lab:** Numerically evaluate and plot the 1+1D massive free scalar Pauli-Jordan commutator $\Delta(t, x)$ and Wightman function $W(t, x)$ across $(t, x)$, visualizing the light-cone singularity, spacelike exponential decay of $W$, and exact vanishing of $\Delta$ outside the light cone.
 - **Milestone checkpoint:** You can construct free scalar and Dirac fields as operator-valued distributions, explain gauge redundancy from Lorentz symmetry, and frame flat free QFT in Wald's covariant symplectic language.
 
-#### C11: Interacting QFT, Haag's Theorem, and Perturbative Renormalization
+#### C11: Interacting QFT ($\phi^4$ and Yukawa), Haag's Theorem, and Perturbative Renormalization
 
 - **Prerequisites:** `C10`.
+- **Intuition lead (optional):** `Schw` Ch. 7 (Feynman rules, including Yukawa interactions).
 - **Core reading:** `Du` Ch. 9 (Interacting Fields), Ch. 10 (Perturbative Aspects, especially Sec. 10.5 on Haag's theorem), and Ch. 17 (Perturbatively Renormalizable Field Theories); `FR` Sec. 3 (case study: the van Hove model).
 - **Core structures and results:**
-  - Interaction picture, Dyson series, Wick's theorem, Feynman rules, and LSZ reduction (full refresh).
+  - Interaction picture, Dyson series, Wick's theorem, Feynman rules (scalar $\phi^4$ and Yukawa $g\phi\bar{\psi}\psi$, bringing fermions into interactions without gauge complications), and LSZ reduction (full refresh).
   - **The van Hove model and Haag's theorem**: why free and interacting fields live in unitarily inequivalent Hilbert-space representations in infinite volume, making the interaction picture heuristic.
-  - UV divergences as ill-defined products of distributions at coincident points; regularization (cutoff and dimensional regularization), counterterms, superficial degree of divergence, and one-loop $\phi^4$ renormalization.
+  - UV divergences as ill-defined products of distributions at coincident points; regularization (cutoff and dimensional regularization), counterterms, superficial degree of divergence, and one-loop $\phi^4$ and Yukawa renormalization.
 - **Active work:**
   - Work through the van Hove model (`FR` Sec. 3: free scalar coupled to a static source) and check when the shifted vacuum leaves the original Fock space.
-  - Carry out the one-loop self-energy and four-point renormalization in $\phi^4$ theory, cleanly separating bare parameters, counterterms, and physical renormalized observables.
+  - Carry out the one-loop self-energy and four-point renormalization in $\phi^4$ theory, plus the Yukawa one-loop fermion/scalar self-energy structure, cleanly separating bare parameters, counterterms, and physical renormalized observables.
   - **Python lab:** Discretize the 1D van Hove model in a periodic box of length $L$ with UV cutoff $\Lambda$ and plot $|\langle 0_{\text{free}} | 0_{\text{shifted}} \rangle|^2 = \exp\left(-\frac{1}{2}\sum_k |j_k|^2/\omega_k^3\right)$ as $L \to \infty$ or $\Lambda \to \infty$, watching unitary equivalence collapse directly.
-- **Milestone checkpoint:** You can execute one-loop perturbative renormalization cleanly, explain Haag's theorem via the van Hove model, and see UV divergences as distributional products.
+- **Milestone checkpoint:** You can execute one-loop perturbative renormalization cleanly for scalar and Yukawa theories, explain Haag's theorem via the van Hove model, and see UV divergences as distributional products.
 
 #### C12: Path Integrals, Wilsonian RG, Thermal QFT, and Effective Field Theory
 
@@ -344,20 +349,41 @@ Treat anything rusty here as full-work material rather than skimming.
     - *(RG flow)* Plot the 2D Wilsonian RG flow phase portrait near the $d = 4 - \epsilon$ Wilson-Fisher fixed point, highlighting relevant vs. irrelevant directions.
 - **Milestone checkpoint:** You connect Euclidean path integrals to statistical mechanics and thermal KMS periodicity, and explain how Wilsonian EFT makes non-renormalizable theories predictive below their cutoff.
 
-#### C13: Gauge Quantization, BRST Cohomology, and Quantum Anomalies
+#### C13: Abelian Gauge Theory (QED) and Quantum Anomalies
 
 - **Prerequisites:** `C3`, `C11`, `C12`.
-- **Core reading:** `HM` Ch. 7 (Classical Lagrangians of Gauge Theories); `Du` Ch. 15 (Local Symmetries: Faddeev-Popov gauge fixing, BRST symmetry, and Sec. 15.5 on Anomalies).
+- **Intuition lead (optional):** `Schw` Sec. 14.8 (Ward-Takahashi identity) and Ch. 16 (Vacuum polarization in QED).
+- **Core reading:** `HM` Ch. 7 (Abelian $U(1)$ Maxwell and Dirac Lagrangians from bundle curvature); `Du` Sec. 15.1 to 15.3 (Abelian gauge theory and constrained quantization) and Sec. 15.5 (Anomalies).
 - **Core structures and results:**
-  - Yang-Mills action $-\frac{1}{2}\int \langle F \wedge \star F \rangle$ (with an Ad-invariant inner product on the Lie algebra, matching $-\frac{1}{4}\int F^a_{\mu\nu} F^{a\,\mu\nu}\,d\mathrm{vol}_g$) from bundle curvature (`C3`).
-  - Gauge redundancy in the path integral, Faddeev-Popov determinant and ghost fields, and Ward / Slavnov-Taylor identities.
-  - Conceptual BRST symmetry ($s^2 = 0$, physical states as cohomology classes of the BRST charge $Q_B$).
+  - Abelian gauge fixing in linear covariant gauges (why Faddeev-Popov ghosts decouple cleanly in QED), photon propagator, and the Ward-Takahashi identity.
+  - One-loop QED vacuum polarization and charge renormalization ($Z_1 = Z_2$ from gauge invariance, extending `C11` to an Abelian gauge theory without non-Abelian self-interactions).
   - Quantum anomalies: gauge anomalies (inconsistency) vs. global/chiral anomalies vs. the **conformal (Weyl) trace anomaly** $\langle T^\mu{}_\mu \rangle \neq 0$ (central to `C20`, `C23`, and `C24`).
 - **Active work:**
-  - Derive $D_\mu F^{\mu\nu} = 0$ from the curvature action of `C3`.
-  - Follow the Faddeev-Popov insertion in Yang-Mills and explain why ghosts decouple in linear gauges in QED but interact in non-Abelian Yang-Mills (and later in gravity in `C21` and string worldsheets in `C24`).
+  - Derive the coupled Maxwell-Dirac equations from the $U(1)$ bundle action (`C3`).
+  - Verify why Faddeev-Popov ghosts decouple in linear gauges in QED and trace how the Ward-Takahashi identity protects photon masslessness and enforces $Z_1 = Z_2$ at one loop.
   - Contrast a fatal gauge anomaly with a physical conformal/trace anomaly.
-- **Milestone checkpoint:** You connect bundle geometry to perturbative gauge quantization, understand the cohomological role of BRST symmetry, and explain what quantum anomalies are and why trace anomalies matter in curved spacetime.
+- **Milestone checkpoint:** You can quantize and renormalize Abelian QED cleanly, explain why QED avoids non-Abelian ghost interactions, and explain what quantum anomalies are and why trace anomalies matter in curved spacetime.
+
+---
+
+### Standalone Module: Non-Abelian Yang-Mills and BRST (`N1`)
+
+Decoupled from Part III and the QFTCS core (`Parts IV` to `VI`) so non-Abelian gotchas stay separate from refreshing core QFT. Take `N1` right after `C13` if you want the direct payoff from Lie groups and principal bundles (`C3`), or defer it until before the capstones (`C21` perturbative gravity and `C24` string worldsheet ghosts). For a deeper QCD detour (asymptotic freedom, confinement, and topological aspects), see `Track H` in Further Reading.
+
+#### N1: Non-Abelian Gauge Quantization, Ghosts, and BRST Cohomology
+
+- **Prerequisites:** `C3`, `C12`, `C13`.
+- **Core reading:** `HM` Ch. 7 (Non-Abelian Yang-Mills Lagrangians from principal bundles); `Du` Sec. 15.4 (Non-Abelian gauge theory: Faddeev-Popov path integral and BRST symmetry).
+- **Core structures and results:**
+  - Yang-Mills action $-\frac{1}{2}\int \langle F \wedge \star F \rangle$ (with an Ad-invariant inner product on the Lie algebra, matching $-\frac{1}{4}\int F^a_{\mu\nu} F^{a\,\mu\nu}\,d\mathrm{vol}_g$) and non-Abelian self-interactions from bundle curvature (`C3`).
+  - Why non-Abelian gauge fixing diverges from QED (`C13`): field-dependent Faddeev-Popov determinant, interacting ghost fields, and Slavnov-Taylor identities replacing the Abelian Ward identity.
+  - Conceptual BRST symmetry ($s^2 = 0$, physical states as cohomology classes of the BRST charge $Q_B$).
+  - Orientation to non-Abelian / QCD-specific subtleties deferred to `Track H`: color algebra, negative one-loop beta function (asymptotic freedom), confinement and IR issues, and the Gribov ambiguity.
+- **Active work:**
+  - Derive $D_\mu F^{\mu\nu} = 0$ from the non-Abelian curvature action of `C3` and identify the cubic and quartic gauge self-interactions.
+  - Follow the Faddeev-Popov insertion in Yang-Mills and contrast why ghosts interact here (and later in gravity in `C21` and string worldsheets in `C24`) unlike in linear-gauge QED (`C13`).
+  - Check BRST nilpotency ($s^2 = 0$) conceptually and explain what BRST cohomology isolates as physical states.
+- **Milestone checkpoint:** You connect non-Abelian principal-bundle geometry (`C3`) to Faddeev-Popov ghosts and BRST cohomology, clearly separate non-Abelian gauge complications from Abelian QED, and are ready for gravitational and worldsheet gauge fixing in `C21` and `C24`.
 
 ---
 
@@ -484,11 +510,11 @@ Top of the spiral: rebuild QFTCS without ever choosing a preferred vacuum, maste
 
 ### Part VII (Capstone Branch A): Effective Field Theory of Quantum Gravity (`C21` to `C22`)
 
-Quantize the spacetime metric itself perturbatively at low energies, uniting GR (`C4`), Wilsonian EFT (`C12`), gauge fixing (`C13`), and the higher-curvature counterterms of `C20`. Independent of Part VIII.
+Quantize the spacetime metric itself perturbatively at low energies, uniting GR (`C4`), Wilsonian EFT (`C12`), non-Abelian gauge fixing (`N1`), and the higher-curvature counterterms of `C20`. Independent of Part VIII.
 
 #### C21: Perturbative Gravity, Gravitons, and Non-Renormalizability
 
-- **Prerequisites:** `C4`, `C12`, `C13`, `C20`.
+- **Prerequisites:** `C4`, `C12`, `N1`, `C20`.
 - **Core reading:** `D12` (introductory and quantization sections); `D22` (gravitational EFT and power counting).
 - **Core structures and results:**
   - Expanding $g_{\mu\nu} = \bar{g}_{\mu\nu} + \kappa h_{\mu\nu}$ ($\kappa^2 = 32\pi G$), diffeomorphism invariance as a gauge symmetry, harmonic/background-field gauge fixing, and gravitational Faddeev-Popov ghosts.
@@ -519,7 +545,7 @@ Quantize the spacetime metric itself perturbatively at low energies, uniting GR 
 
 ### Part VIII (Capstone Branch B): 2D Conformal Field Theory and the String Bridge (`C23` to `C24`)
 
-Unify statistical criticality (`C12`), Faddeev-Popov ghosts (`C13`), and the 2D trace anomaly and Casimir energy (`C20`) through 2D CFT, then see Einstein's vacuum equations emerge from 2D quantum field theory on a string worldsheet. Independent of Part VII.
+Unify statistical criticality (`C12`), Faddeev-Popov ghosts (`N1`), and the 2D trace anomaly and Casimir energy (`C20`) through 2D CFT, then see Einstein's vacuum equations emerge from 2D quantum field theory on a string worldsheet. Independent of Part VII.
 
 #### C23: 2D Conformal Field Theory (Radial Quantization, OPEs, Virasoro, Central Charge)
 
@@ -539,7 +565,7 @@ Unify statistical criticality (`C12`), Faddeev-Popov ghosts (`C13`), and the 2D 
 
 #### C24: Worldsheet String Theory Bridge (Ghosts, $D = 26$, and Emergent Einstein Equations)
 
-- **Prerequisites:** `C4`, `C13`, `C23`.
+- **Prerequisites:** `C4`, `N1`, `C23`.
 - **Core reading:** `TSt` Ch. 1 (Polyakov action), Ch. 5 (selected: Faddeev-Popov ghosts and Weyl anomaly cancellation), and Ch. 7 (selected: low-energy effective action and worldsheet beta functions).
 - **Core structures and results:**
   - A relativistic string as a 2D QFT (CFT) living on a curved 2D worldsheet, coupled to 2D gravity via the Polyakov action.
@@ -602,7 +628,7 @@ Explore these tangents whenever curiosity pulls you there; each track lists the 
 
 ### Track E: Perturbative Algebraic QFT (pAQFT) and the BV Formalism
 
-- **Unlocked after:** `C13`, `C18`, `C19`, `C20`, and `C21`.
+- **Unlocked after:** `N1`, `C18`, `C19`, `C20`, and `C21`.
 - **References:**
   - `HW` (`arXiv:1401.2026`), interacting QFTCS sections (Epstein-Glaser causal perturbation theory and local OPEs).
   - Kasia Rejzner, *Perturbative Algebraic Quantum Field Theory: An Introduction for Mathematicians* (Springer, 2016). `[book]`
@@ -629,6 +655,13 @@ Explore these tangents whenever curiosity pulls you there; each track lists the 
   - `W` Ch. 10 (Initial Value Formulation) and App. E (Hamiltonian / $3+1$ ADM formulation).
   - `BM` Part III, Ch. 4 and 5 (ADM formalism and Ashtekar variables).
   - Carlo Rovelli, *Quantum Gravity* (Cambridge University Press, 2004). `[book]`
+
+### Track H: Non-Abelian Gauge Dynamics and QCD
+
+- **Unlocked after:** `N1` (good detour if you want to explore Lie-group gauge dynamics beyond what gravity requires).
+- **References:**
+  - David Tong, "Lectures on Gauge Theory" (Cambridge Part III). `[open access]` <https://www.damtp.cam.ac.uk/user/tong/gaugetheory.html> (Yang-Mills dynamics, Wilson loops, asymptotic freedom, confinement, monopoles, instantons, and anomalies).
+  - `Schw` Ch. 25 and Ch. 26 (Yang-Mills theory, quantum Yang-Mills, and the one-loop asymptotic freedom calculation).
 
 ### Classics Intentionally Left Off the Core List
 
